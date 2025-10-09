@@ -1,0 +1,16 @@
+[project]
+name = "lynx"
+description = "lynx:Towards High-Fidelity Personalized Video Generation, you can use this node in comfyUI with origin pipeline"
+version = "1.0.0"
+license = {file = "LICENSE"}
+dependencies = ["accelerate", "colorama", "diffusers", "facexlib", "ftfy", "imageio", "imageio-ffmpeg", "insightface", "numpy", "onnxruntime-gpu", "opencv-python", "sentencepiece", "torch", "torchvision", "transformers", "safetensors", "tensorflow", "tf-keras==2.20.1", "opennsfw2==0.14.0"]
+
+[project.urls]
+Repository = "https://github.com/smthemex/ComfyUI_lynx"
+#  Used by Comfy Registry https://registry.comfy.org
+
+[tool.comfy]
+PublisherId = "smthemex"
+DisplayName = "ComfyUI_lynx"
+Icon = ""
+includes = []
