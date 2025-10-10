@@ -111,24 +111,6 @@ class LynxLiteWanInfer():
             base_model_path, subfolder="scheduler", torch_dtype=dtype
         )
 
-        if "flash-attn"!= attention_type:
-            from ...modify_wan import set_sage_attn_wan
-            try:
-                from sageattention import sageattn
-                is_ageattn=True
-            except:
-                sageattn=None
-                is_ageattn=False
-            import torch.nn.functional as F
-            ATTNENTION = {
-                "sage": sageattn,
-                "sdpa": F.scaled_dot_product_attention,
-            }
-            if not is_ageattn:
-                set_sage_attn_wan(pipe.transformer, ATTNENTION["sdpa"])
-            else:
-                set_sage_attn_wan(pipe.transformer, ATTNENTION[attention_type])
-
         if adapter_path is not None:
             logger.info("Loading adapter layers")
             pipe.init_image_proj_modules(adapter_path, device="cpu", dtype=dtype)
@@ -153,3 +135,4 @@ class LynxLiteWanInfer():
             save_numpy_to_webp(frames, path, fps=fps)
         else:
             save_numpy_to_mp4(frames, path, fps=fps)
+
