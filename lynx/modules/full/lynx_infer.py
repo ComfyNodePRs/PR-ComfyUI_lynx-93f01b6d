@@ -155,25 +155,6 @@ class LynxWanInfer():
             pipe.init_image_proj_modules(adapter_path, device=device, dtype=dtype)
             pipe.init_ref_adapter_modules(adapter_path)
 
-        # 测试sage
-        if "flash-attn"!= attention_type:
-            from ...modify_wan import set_sage_attn_wan
-            try:
-                from sageattention import sageattn
-                is_ageattn=True
-            except:
-                sageattn=None
-                is_ageattn=False
-            import torch.nn.functional as F
-            ATTNENTION = {
-                "sage": sageattn,
-                "sdpa": F.scaled_dot_product_attention,
-            }
-            if not is_ageattn:
-                set_sage_attn_wan(pipe.transformer, ATTNENTION["sdpa"])
-            else:
-                set_sage_attn_wan(pipe.transformer, ATTNENTION[attention_type])
-
 
         from diffusers.hooks import apply_group_offloading
         onload_device = torch.device("cuda:0")
