@@ -50,7 +50,6 @@ class Lynx_Model:
             "gguf": (["none"] + folder_paths.get_filename_list("gguf"),),
             "adapter": (["lynx_full","lynx_lite",] ,),
             "torch_dtype": (["bf16","fp16","fp32"] ,),
-            "attention_type": (["flash-attn","sage","sdpa",] ,),
             },
             }
     
@@ -59,7 +58,7 @@ class Lynx_Model:
     FUNCTION = "main"
     CATEGORY = "Lynx"
     
-    def main(self,diffusion_models,gguf,adapter,torch_dtype,attention_type):
+    def main(self,diffusion_models,gguf,adapter,torch_dtype,):
         base_model_path=os.path.join(node_cr_path,"wan")
         vae=OmegaConf.load(os.path.join(node_cr_path,"wan/vae/config.json"))
         adapter_path=os.path.join(weigths_lynx_current_path,adapter)
@@ -130,8 +129,8 @@ class Lynx_Model:
                 )
         else:
             raise Exception("Please select a diffusion model or gguf")
-        max_gpu_memory = torch.cuda.max_memory_allocated()
-        print(f"After Max GPU memory allocated: {max_gpu_memory / 1000 ** 3:.2f} GB") # 7.15 GB
+        # max_gpu_memory = torch.cuda.max_memory_allocated()
+        # print(f"After Max GPU memory allocated: {max_gpu_memory / 1000 ** 3:.2f} GB") # 
         if adapter=="lynx_lite":
             model = LynxLiteWanInfer(
                 adapter_path=args.adapter_path,
@@ -140,7 +139,6 @@ class Lynx_Model:
                 device=device,
                 transformer=transformer,
                 vae=vae,
-                attention_type=attention_type,
                 )
         else:
             model = LynxWanInfer(
@@ -150,7 +148,6 @@ class Lynx_Model:
                 device=device,
                 transformer=transformer,
                 vae=vae,
-                attention_type=attention_type,
                 )
         return (model,args,)
 
@@ -193,9 +190,9 @@ class Lynx_Encode:
         if not "lite" in args.adapter_path.lower():
             aligned_face_image_pil = align_face(subject.image_pil, subject.landmarks, extend_face_crop=True, face_size=256)
             batch_ref_image=phi2narry(aligned_face_image_pil)
-            print(batch_ref_image.shape)#torch.Size([1, 256, 256, 3])
+            #print(batch_ref_image.shape)#torch.Size([1, 256, 256, 3])
             vae_feat = vae.encode(batch_ref_image).to(device) #BFHWC comfy
-            print(vae_feat.shape)
+            #print(vae_feat.shape)
             mean, std = model_utils.cal_mean_and_std(args.vae, "cuda:0",torch.bfloat16)
             vae_feat = (vae_feat - mean) * std # [B, C, 1, H, W]
             vae_feat_list = [feat[None].to(dtype=torch.bfloat16) for feat in vae_feat] # List[1, C, 1, H, W]
