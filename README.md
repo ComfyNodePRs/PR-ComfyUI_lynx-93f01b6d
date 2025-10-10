@@ -3,6 +3,7 @@
 
 
 # Update
+* 10/10 测试用的sage加速导致面部对齐失效，也导致full模式下无法正常使用方法修改过的flash-attn，直接去掉，推理速度恢复正常，12G VRAM 8步 300s左右（推理时长），注意更换工作流；  
 * 测试环境cu128+torch2.8.0， Vram 4070 12G，Ram 64G ，python3.11 ,勉强能跑，建议上24G
 
 1.Installation  
@@ -39,9 +40,9 @@ pip install -r requirements.txt
 
 # 4 Example
 * lite  
-![](https://github.com/smthemex/ComfyUI_lynx/blob/main/example_workflows/example_lite.png)
+![](https://github.com/smthemex/ComfyUI_lynx/blob/main/example_workflows/example_l.png)
 * full   
-![](https://github.com/smthemex/ComfyUI_lynx/blob/main/example_workflows/example_full.png)
+![](https://github.com/smthemex/ComfyUI_lynx/blob/main/example_workflows/example_f.png)
 
 
 
